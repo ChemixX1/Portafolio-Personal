@@ -1,0 +1,76 @@
+/* Contenedor principal de la sección */
+.ticker-section {
+  height: 100vh;
+  display: flex;
+  justify-content: center; /* Centra el contenedor de las líneas */
+  align-items: center; /* Asegura que esté centrado verticalmente */
+}
+
+/* --- NUEVO: Contenedor para las dos líneas --- */
+.ticker-lines-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%; 
+  margin-top: 80rem; /* <-- TU VALOR, RESPETADO */
+  
+  /* --- VARIABLES ELIMINADAS --- */
+  /* Ya no necesitamos --ticker-speed ni --top-direction
+     porque tu JavaScript controla el 'transform' directamente */
+}
+
+/* El "wrapper" que oculta el overflow (aplicado individualmente a cada línea) */
+.ticker-wrap {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%; 
+}
+
+/* --- TU 'GAP' NEGATIVO, RESPETADO --- */
+.bottom-line {
+  margin-top: -1rem; /* <-- TU VALOR, RESPETADO */
+}
+
+
+/* El contenedor que se mueve (Contiene el texto duplicado) */
+.ticker-move {
+  display: inline-block;
+  white-space: nowrap;
+  
+  /* --- ¡AQUÍ ESTÁ EL ARREGLO! --- */
+  /* ¡HEMOS BORRADO LA LÍNEA 'animation: ...'! */
+  /* Ahora tu 'HeroTicker.jsx' tiene 100% del control */
+
+  /* (Buena práctica) Le decimos al navegador que 
+     se prepare para cambios en 'transform' */
+  will-change: transform;
+}
+
+/* --- ELIMINADO --- */
+/* Ya no necesitamos '.top-line .ticker-move' ni '.bottom-line .ticker-move'
+   porque tu JS aplica 'translateX(offset)' y 'translateX(-offset)'
+   directamente. ¡Es más inteligente! */
+
+
+/* Estilos del texto (TUS CAMBIOS, INTACTOS) */
+.ticker-move span {
+  font-family: "Bakbak One", sans-serif; 
+  font-size: 3.7rem; 
+  color: #06ecbe; 
+  margin: 0 0.4rem; 
+  text-shadow:
+    4px 4px 0px rgba(8, 117, 220, 0.9),
+    0px 0px 13px rgba(6, 236, 190, 0.7),
+    -1px -1px 0px rgba(255, 255, 255, 0.7);
+  letter-spacing: -0.9px;
+  word-spacing: -0.8rem;
+}
+
+/* --- Corregido para asegurar que "MÍ" sea blanco --- */
+.ticker-move span .white-text {
+  color: #ffffff !important; 
+}
+
+
+/* --- ELIMINADO --- */
+/* Ya no necesitamos '@keyframes marquee' porque tu
+   JavaScript está haciendo ese trabajo 60 veces por segundo. */

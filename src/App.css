@@ -1,0 +1,182 @@
+/* ========================================
+   RESETEO / GLOBALES
+   ======================================== */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+html { 
+  scroll-behavior: smooth; 
+}
+
+body, html, #root { 
+  width: 100%; 
+  margin: 0; 
+  padding: 0; 
+  color: #ffffff; 
+  font-family: system-ui, sans-serif; 
+  min-height: 100vh; 
+  overflow-x: hidden; 
+  overflow-y: auto;
+}
+
+/* fondo base negro */
+body::before { 
+  content: ''; 
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  width: 100vw; 
+  height: 100vh; 
+  background: #111111; 
+  z-index: -999; 
+}
+
+/* ========================================
+   HEADER (NAV) - SIEMPRE ARRIBA
+   ======================================== */
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100 !important;
+
+  /* si quieres efecto glass, activa:
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+  */
+}
+
+/* ========================================
+   CONTENEDOR PRINCIPAL
+   ======================================== */
+.page-canvas {
+  width: 100%;
+  position: relative; 
+  z-index: 1;
+
+  /* empuja el contenido para que no quede debajo del header fijo */
+  padding: 6rem 4% 4rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+/* ========================================
+   SECCIÓN 1: HERO / TICKER
+   ======================================== */
+.ticker-section {
+  position: relative;   /* CLAVE: define el contexto para el lanyard */
+  z-index: 10;
+
+  min-height: 100vh;    /* ocupa toda la vista inicial */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ESTE es el contenedor del lanyard.
+   Ya NO es fixed, ahora es absolute relativo a .ticker-section.
+   Eso significa: está en la sección 1 nada más.
+*/
+.lanyard-section-scope {
+  position: absolute;
+  top: 50%;          /* centrado vertical dentro de ESTA sección */
+  left: 50%;         /* desplazado hacia la derecha */
+  transform: translateY(-50%);
+
+  width: 65vw;
+  height: 120vh;
+
+  z-index: 50;
+  pointer-events: none; /* para que no tape clicks del contenido */
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: -10rem;
+  box-sizing: border-box;
+}
+
+/* wrapper interno por si el <Lanyard /> usa flex o canvas */
+.lanyard-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  transform-origin: center;
+}
+
+/* ========================================
+   OTRAS SECCIONES
+   ======================================== */
+
+.section-block {
+  position: relative;
+  z-index: 20;
+  min-height: 100vh;     /* cada sección ≈ 1 pantalla */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background: transparent;
+}
+
+.section-inner {
+  max-width: 800px;
+  padding: 2rem;
+}
+
+.section-title {
+  font-size: clamp(2rem, 1vw + 2rem, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.section-text {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #aaa;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* pequeeeeena diferenciación visual entre pantallas */
+.section-about {
+  background: radial-gradient(
+    circle at 20% 20%,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+}
+
+.section-skills {
+  background: radial-gradient(
+    circle at 80% 30%,
+    rgba(0, 150, 255, 0.08) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+}
+
+.section-projects {
+  background: radial-gradient(
+    circle at 50% 80%,
+    rgba(255, 0, 140, 0.07) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+}
+
+.section-contact {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 0, 0.05) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+}

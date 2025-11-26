@@ -1,0 +1,97 @@
+/* ========================================
+   ESTILOS GLOBALES (¡ARREGLADOS!)
+   ======================================== */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+html { 
+  scroll-behavior: smooth; 
+}
+
+body, html, #root { 
+  width: 100%; 
+  margin: 0; 
+  padding: 0; 
+  color: #ffffff; 
+  font-family: system-ui, sans-serif; 
+  min-height: 100vh; 
+  overflow-x: hidden; 
+  overflow-y: auto;
+}
+
+body::before { 
+  content: ''; 
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  width: 100vw; 
+  height: 100vh; 
+  background: #111111; 
+  z-index: -999; 
+}
+
+/* ========================================
+   NUEVO LIENZO DE PÁGINA
+   ======================================== */
+.page-canvas {
+  width: 100%;
+  position: relative; 
+  z-index: 1;
+  padding: 6rem 4% 2rem; /* deja espacio arriba para el header fijo */
+}
+
+/* ========================================
+   POSICIONAMIENTO Y Z-INDEX
+   ======================================== */
+
+/* 1. Header (Navbar) por ENCIMA */
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100 !important; 
+}
+
+/* 2. Lanyard FIJO (no baja al hacer scroll) */
+.lanyard-container {
+  position: fixed;      /* <--- CAMBIO CLAVE */
+  top: 0;
+  left: 55%; 
+  width: 50vw; 
+  height: 100vh;
+  z-index: 50; 
+  pointer-events: none;
+}
+
+/* 3. Sección del Ticker */
+.ticker-section {
+  position: relative;
+  z-index: 10; 
+  padding-top: 6rem; /* espacio para el header */
+}
+
+/* ========================================
+   WRAPPER DEL LANYARD 3D
+   ======================================== */
+.lanyard-wrapper {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+
+  /* --- CAMBIO 1 --- */
+  justify-content: flex-end; /* alineado a la derecha */
+
+  /* --- CAMBIO 2 --- */
+  align-items: center;
+  transform: scale(1);
+  transform-origin: center;
+
+  padding-right: 5rem; /* separa un poco del borde */
+  box-sizing: border-box;
+}

@@ -1,0 +1,180 @@
+/* CONTENEDOR FULLSCREEN NEGRO */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000000;
+  overflow: hidden;
+  z-index: 99999;
+
+  display: grid;
+  place-items: center;
+
+  opacity: 1;
+  transition: opacity 1s ease-in-out;
+}
+
+/* Cuando cierres el splash (isExiting=true) */
+.splash-screen.exiting {
+  opacity: 0;
+}
+
+/* Capa de partículas / rays en el fondo */
+.rays-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1; /* detrás */
+}
+
+/* Contenido principal (robot, nombre, redes) */
+.splash-content {
+  position: relative;
+  z-index: 2; /* encima */
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 2rem;
+  color: #fff;
+}
+
+/* Nombre grande animado por letras */
+.splash-name {
+  margin: 0;
+  line-height: 1;
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+
+  font-family: "Poller One", sans-serif;
+  text-align: center;
+  color: #fff;
+}
+
+/* Cada letra envuelta por SplitText puede comportarse como inline-block.
+   Esto evita saltos raros */
+.splash-name .split-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.splash-name span {
+  white-space: nowrap;
+}
+
+/* bloque de contacto debajo del nombre */
+.contact-info {
+  margin-top: 1rem;
+  color: #a3a2a2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Rajdhani", sans-serif;
+}
+
+.contact-info .email {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  font-family: "Rajdhani", sans-serif;
+  color: #a3a2a2;
+}
+
+/* íconos sociales */
+.social-icons {
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* Estilo base de íconos */
+.social-icons a {
+  color: #fff;
+  font-size: 2.5rem;
+  text-decoration: none;
+  transition: all 0.4s ease;
+}
+
+/* === COLORES REALES DE LAS APPS === */
+
+/* GitHub */
+.social-icons a:nth-child(1):hover {
+  color: #181717; /* negro GitHub */
+  transform: scale(1.1);
+  text-shadow: 0 0 10px rgba(24, 23, 23, 0.6);
+}
+
+/* LinkedIn */
+.social-icons a:nth-child(2):hover {
+  color: #0077B5; /* azul LinkedIn */
+  transform: scale(1.1);
+  text-shadow: 0 0 10px rgba(0, 119, 181, 0.6);
+}
+
+/* Instagram - degradado radial oficial */
+.social-icons a:nth-child(3):hover {
+  color: transparent;
+  background: radial-gradient(
+    circle at 30% 107%,
+    #fdf497 0%,
+    #fdf497 5%,
+    #fd5949 45%,
+    #d6249f 60%,
+    #285AEB 90%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 15px rgba(221, 42, 123, 0.6);
+  transform: scale(1.1);
+}
+
+/* Robot arriba del nombre */
+.robot-container {
+  width: 300px;
+  height: 250px;
+  margin-bottom: 1rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .splash-name {
+    font-size: 3rem;
+    letter-spacing: 1px;
+    gap: 0.15em;
+  }
+
+  .contact-info .email {
+    font-size: 1rem;
+  }
+
+  .social-icons a {
+    font-size: 2rem;
+  }
+
+  .robot-container {
+    width: 240px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .splash-name {
+    font-size: 2rem;
+    letter-spacing: 0.5px;
+    gap: 0.1em;
+  }
+
+  .robot-container {
+    width: 200px;
+    height: 160px;
+  }
+}

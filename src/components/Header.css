@@ -1,0 +1,318 @@
+:root {
+  --primary-color: #22d3ee;      /* cian principal */
+  --text-color: #E5E7EB;         /* gris claro texto nav */
+  --header-bg: rgb(0, 0, 0);  /* fondo oscuro navbar */
+  --cyan-underline: #00ffdc;     /* cian verdoso subrayado */
+
+  /* gradiente glow */
+  --glow-gradient: radial-gradient(
+      circle at 10% 50%,
+      rgba(34, 211, 238, 0.6) 0%,
+      rgba(7, 181, 211, 0.4) 30%,
+      rgba(6, 171, 133, 0.25) 60%,
+      rgba(0, 0, 0, 0) 70%
+    ),
+    linear-gradient(
+      90deg,
+      #22d3ee 0%,
+      #07b5d3 30%,
+      #06ab85 60%,
+      #22d3ee 100%
+    );
+
+  --glow-shadow-color: rgba(64, 255, 170, 0.35);
+}
+
+/* ========================================
+   WRAPPER PEGADO ARRIBA
+   ======================================== */
+.header-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  /* NO gap arriba */
+  margin: 0;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 100;
+  pointer-events: auto;
+}
+
+/* ========================================
+   CAPA GLOW DETRÁS
+   - más grande, hace de halo
+   - animación más suave ida/vuelta
+   ======================================== */
+.header-glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-51.2%);
+
+  /* más ancha que el navbar real (se nota el halo) */
+  width: 100%;
+  max-width: 100%;
+  height: 93px; /* más alto que la capa negra */
+  
+  /* sin margin-top ahora, se pega arriba */
+  margin: 0;
+
+  background: var(--glow-gradient);
+  background-size: 300% 100%;
+  animation: glowSweep 6s ease-in-out infinite;
+  animation-direction: alternate;
+
+  /* desenfoque/luz */
+  filter:
+    blur(8px)
+    drop-shadow(0 20px 30px var(--glow-shadow-color));
+
+  border: 1px solid rgba(0, 0, 0, 0.15);
+
+  z-index: 1;
+  opacity: 1;
+
+  pointer-events: none; /* es decorativo */
+  transition: opacity 0.3s ease;
+}
+
+.glow-scrolled {
+  opacity: 0.15; /* cuando haces scroll, baja el glow pero no desaparece brusco */
+}
+
+/* ========================================
+   CAPA NEGRA PRINCIPAL DEL NAVBAR
+   - un poco más "compacta"
+   - sentada encima del glow
+   ======================================== */
+.header-main {
+  position: relative;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  max-width: 100%;
+  height: 90px; /* más bajo que el glow para que el halo sobresalga */
+  transform: translateX(-1.1%);
+
+  background-color: var(--header-bg);
+
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  padding: 0.5rem 0;
+  margin: 0; /* pegado al top ahora */
+
+  z-index: 2;
+  pointer-events: auto;
+
+  transition: background-color 0.3s ease;
+}
+
+.main-scrolled {
+  background-color: rgba(17, 20, 47, 0.6);
+}
+
+/* ========================================
+   BRAND (LOGOS CENTRADOS)
+   ======================================== */
+.brand-overlay {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  z-index: 5;
+  pointer-events: auto;
+
+  padding: 7px 19px;
+  border-radius: 12px;
+  background: transparent;
+}
+
+.brand-overlay img {
+  display: block;
+  height: 79px;
+  width: auto;
+  user-select: none;
+  margin-right: -25px;
+  margin-top: 0.2rem;
+}
+
+.brand-overlay .logo-name {
+  height: 50px;
+  opacity: 0.98;
+  transform: translateY(0);
+  margin-left: 1px;
+}
+
+/* ========================================
+   NAV INTERNO
+   ======================================== */
+.navbar-container {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 9%;
+  position: relative;
+}
+
+/* Listas izquierda / derecha */
+.nav-list {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin-top: -0.6rem;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.left-nav {
+  grid-column: 1 / 2;
+  justify-content: flex-start;
+  gap: 5.7rem;
+  transform: translateY(-5.8px);
+}
+
+.right-nav {
+  grid-column: 3 / 4;
+  justify-content: flex-end;
+  gap: 5.16rem;
+  transform: translateY(-5.8px);
+}
+
+/* Links */
+.nav-link {
+  position: relative;
+  display: block;
+  color: var(--text-color);
+  font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  font-weight: bold;
+  font-size: 0.96rem;
+  letter-spacing: 0.05em;
+  padding: 0.5rem 0;
+  transition: transform 0.3s ease;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  transform: scale(1.1);
+}
+
+/* underline animado */
+.link-underline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: block;
+  height: 2px;
+  width: 0;
+  background-color: var(--cyan-underline);
+  transition: width 0.5s ease;
+}
+
+.nav-link:hover .link-underline {
+  width: 100%;
+}
+
+/* ========================================
+   MENÚ MÓVIL
+   ======================================== */
+.mobile-menu-button {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  font-size: 2rem;
+  cursor: pointer;
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+
+  background-color: var(--header-bg);
+  backdrop-filter: blur(7px);
+
+  border-top: 1px solid rgba(255, 255, 255, 0.125);
+  padding: 1rem 0;
+  z-index: 10;
+
+  pointer-events: auto;
+}
+
+.mobile-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
+  .header-main {
+    height: 70px;
+  }
+
+  .header-glow {
+    height: 90px;
+    filter:
+      blur(10px)
+      drop-shadow(0 20px 30px var(--glow-shadow-color));
+  }
+
+  .navbar-container {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 1rem;
+  }
+
+  .nav-list {
+    display: none;
+  }
+
+  .mobile-menu-button {
+    display: block;
+  }
+
+  .brand-overlay {
+    top: -38px;
+    gap: 2rem;
+  }
+
+  .brand-overlay img {
+    height: 40px;
+    margin-right: 0;
+  }
+
+  .brand-overlay .logo-name {
+    height: 36px;
+    margin-left: 0;
+  }
+}

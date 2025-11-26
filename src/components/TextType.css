@@ -1,0 +1,30 @@
+.text-type {
+  display: inline-block;
+}
+
+/* 🔠 Aquí cambias la fuente, el tamaño y el grosor del texto animado */
+.text-type__content {
+  font-family: 'Rajdhani'; /* Cambia por la fuente que quieras */
+  font-size: 24px; /* Ajusta el tamaño */
+  font-weight: 600; /* Negrita moderada */
+  color: #ffffff; /* Puedes definir un color base si deseas */
+}
+
+/* 💡 Asegúrate de aplicar la misma fuente al cursor si quieres que combine */
+.text-type__cursor {
+  display: inline-block;
+  margin-left: 2px;
+  font-family: 'Poppins', sans-serif; /* misma fuente que el texto */
+  font-weight: bold;
+  animation: blink 0.5s infinite alternate;
+}
+
+.text-type__cursor--hidden {
+  display: none;
+}
+
+/* ✨ Animación del parpadeo del cursor */
+@keyframes blink {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}

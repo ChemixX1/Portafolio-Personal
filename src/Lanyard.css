@@ -1,0 +1,11 @@
+.lanyard-wrapper {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;              /* ocupa toda la altura del viewport */
+  display: flex;
+  justify-content: center;    /* centra el canvas 3D horizontalmente */
+  align-items: center;        /* centra verticalmente */
+  transform: scale(1);        /* puedes subir a 1.2 o 1.3 si quieres hacerlo más grande */
+  transform-origin: center;   /* asegura que el escalado sea desde el centro */
+}
